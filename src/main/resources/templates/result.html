@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Summarizer — Results</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="brand">📄 PDF Summarizer</a>
+      <ul>
+        <li><a href="/">New Summary</a></li>
+        <li><a href="/history">History</a></li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <div class="card">
+        <h2 th:text="${summary.title ?: 'Summary Generated'}">
+          Summary Generated
+        </h2>
+
+        <div class="meta-info">
+          <span
+            class="badge badge-pdf"
+            th:if="${summary.sourceType.name() == 'PDF'}"
+            >📎 PDF</span
+          >
+          <span
+            class="badge badge-text"
+            th:if="${summary.sourceType.name() == 'TEXT'}"
+            >📝 Text</span
+          >
+          <span
+            class="badge badge-date"
+            th:text="${#temporals.format(summary.createdAt, 'dd/MM/yyyy HH:mm')}"
+          >
+          </span>
+        </div>
+
+        <h3 style="margin-bottom: 0.75rem; color: #e94560">✨ Summary</h3>
+        <div class="summary-box" th:text="${summary.summaryText}"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="cursor: pointer" onclick="toggleOriginal()">
+          📄 Original Text
+          <span id="toggleIcon" style="float: right; font-size: 0.9rem"
+            >▼ Expand</span
+          >
+        </h2>
+        <div id="originalText" style="display: none">
+          <div class="original-box" th:text="${summary.originalText}"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+        <a href="/" class="btn btn-secondary">⬅ New Summary</a>
+        <a href="/history" class="btn btn-secondary">📋 See History</a>
+
+        <form
+          th:action="@{/summary/{id}/delete(id=${summary.id})}"
+          method="post"
+          onsubmit="
+            return confirm('Are you sure you want to delete this summary?');
+          "
+          style="margin-left: auto"
+        >
+          <button type="submit" class="btn btn-danger">🗑 Delete</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function toggleOriginal() {
+        const el = document.getElementById("originalText");
+        const icon = document.getElementById("toggleIcon");
+        if (el.style.display === "none") {
+          el.style.display = "block";
+          icon.textContent = "▲ Collapse";
+        } else {
+          el.style.display = "none";
+          icon.textContent = "▼ Expand";
+        }
+      }
+    </script>
+  </body>
+</html>

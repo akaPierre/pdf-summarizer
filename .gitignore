@@ -1,0 +1,65 @@
+# =========================
+# Maven
+# =========================
+target/
+*.class
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.jar
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# H2 Database
+# =========================
+data/
+*.mv.db
+*.trace.db
+
+# =========================
+# IDEs
+# =========================
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# Mac
+.DS_Store
+
+# =========================
+# Environment / Secrets
+# =========================
+
+# Ignore real config
+src/main/resources/application.properties
+
+# Optional: ignore env files
+.env
+.env.*

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Summarizer — History</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <nav>
+      <a href="/" class="brand">📄 PDF Summarizer</a>
+      <ul>
+        <li><a href="/">New Summary</a></li>
+        <li><a href="/history">History</a></li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <div
+        class="alert alert-success"
+        th:if="${successMessage}"
+        th:text="${successMessage}"
+      ></div>
+      <div
+        class="alert alert-error"
+        th:if="${errorMessage}"
+        th:text="${errorMessage}"
+      ></div>
+
+      <div class="card">
+        <h2>📋 Summary History</h2>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(summaries)}">
+          <div class="empty-icon">📭</div>
+          <p>No summary has been generated yet.</p>
+          <br />
+          <a href="/" class="btn btn-primary" style="width: auto">
+            ✨ Generate first summary
+          </a>
+        </div>
+
+        <div class="history-list" th:if="${!#lists.isEmpty(summaries)}">
+          <div class="history-item" th:each="s : ${summaries}">
+            <div class="history-item-info">
+              <h3 th:text="${s.title ?: 'Sem título'}">Title</h3>
+              <p>
+                <span
+                  class="badge badge-pdf"
+                  th:if="${s.sourceType.name() == 'PDF'}"
+                  >📎 PDF</span
+                >
+                <span
+                  class="badge badge-text"
+                  th:if="${s.sourceType.name() == 'TEXT'}"
+                  >📝 Text</span
+                >
+                &nbsp;
+                <span
+                  th:text="${#temporals.format(s.createdAt, 'dd/MM/yyyy HH:mm')}"
+                ></span>
+              </p>
+              <p
+                style="margin-top: 0.4rem; color: #555; font-size: 0.85rem"
+                th:text="${#strings.abbreviate(s.summaryText, 120)}"
+              ></p>
+            </div>
+
+            <div class="history-actions">
+              <a
+                th:href="@{/summary/{id}(id=${s.id})}"
+                class="btn btn-secondary"
+                style="font-size: 0.85rem; padding: 0.4rem 0.9rem"
+              >
+                👁 See
+              </a>
+              <form
+                th:action="@{/summary/{id}/delete(id=${s.id})}"
+                method="post"
+                onsubmit="return confirm('Delete this summary?');"
+              >
+                <button type="submit" class="btn btn-danger">🗑</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

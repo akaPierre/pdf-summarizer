@@ -1,0 +1,27 @@
+# Copy this file to src/main/resources/application.properties
+# and fill it with your real and own credentials
+
+spring.application.name=pdf-summarizer
+server.port=8080
+
+spring.datasource.url=jdbc:h2:file:./data/summarydb
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+spring.thymeleaf.cache=false
+
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
+
+# ── OPENAI (replace with your key)
+openai.api.key=sk-YOUR_KEY_HERE
+openai.api.url=https://api.openai.com/v1/chat/completions
+openai.model=gpt-4o-mini
